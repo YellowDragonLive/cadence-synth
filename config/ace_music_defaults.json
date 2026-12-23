@@ -1,0 +1,112 @@
+{
+  "_readme": "ace-music-sandbox 单一默认配置真源（SSOT）。所有显存档位、语言白名单、流派提示词模板与歌词语义词表均收口于此，严禁在业务模块散落硬编码。",
+  "schema_version": "ace_music_config.v1",
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "max_prompt_plus_lyrics_chars": 4096,
+  "min_duration_sec": 10,
+  "max_duration_sec": 600,
+  "default_duration_sec": 30,
+  "default_seed": 42,
+  "default_http_url": "http://127.0.0.1:23765",
+  "supported_languages": [
+    "en", "zh", "ja", "ko", "es", "pt", "fr", "de", "ru", "it",
+    "th", "vi", "id", "sv", "pl", "ms", "uk", "ro", "tl", "hu",
+    "tr", "da", "cs", "hi", "nl", "sr", "af", "bg", "no", "el",
+    "instrumental"
+  ],
+  "vram_profiles": {
+    "8gb_safe": {
+      "min_free_vram_mib": 5200,
+      "preferred_backend": "audio_cpp",
+      "vocal_gguf_quant": "Q8_0",
+      "instrumental_gguf_quant": "Q4_0",
+      "mem_saver": true,
+      "acemusic_staged": true,
+      "release_vram_after_run": true,
+      "notes": "专为 RTX 3060 Ti 8GB 等 8~10GB 显卡定制：人声曲走 Q8_0+mem_saver(~6.9GB) 保咬字，纯配乐走 Q4_0(~5.0GB)，出曲后立即退出进程归还全部显存给 Three.js。"
+    },
+    "12gb_balanced": {
+      "min_free_vram_mib": 8500,
+      "preferred_backend": "audio_cpp",
+      "vocal_gguf_quant": "Q8_0",
+      "instrumental_gguf_quant": "Q8_0",
+      "mem_saver": false,
+      "acemusic_staged": false,
+      "release_vram_after_run": true,
+      "notes": "12~16GB 显卡均衡档：全程驻留 GPU 加速文本编码与 DiT 解码，生成完毕仍默认释放显存。"
+    },
+    "24gb_max": {
+      "min_free_vram_mib": 14000,
+      "preferred_backend": "acemusic_cli",
+      "vocal_gguf_quant": "F16",
+      "instrumental_gguf_quant": "F16",
+      "mem_saver": false,
+      "acemusic_staged": false,
+      "release_vram_after_run": false,
+      "notes": "24GB+ 工作站满血档：启用 BF16/F16 与 DSpark 投机采样草稿模型。"
+    }
+  },
+  "genre_profiles": {
+    "kpop": {
+      "default_bpm": 126,
+      "default_key": "F#m",
+      "default_meter": "4/4",
+      "default_mood": "cyber_guofeng",
+      "prompt_en": "High-energy K-pop dance track, crisp punchy synth bass, tight electronic drums, glossy vocal production, catchy chorus drop, studio master",
+      "prompt_zh": "高能 K-Pop 唱跳舞曲，清脆有力的合成器贝斯与电子鼓点，明亮抓耳的主唱人声，副歌爆发力强，录音室母带质感",
+      "prompt_ko": "강렬한 K-pop 댄스 트랙, 펀치감 있는 신스 베이스와 타이트한 드럼 비트, 세련된 보컬과 중독성 있는 코러스 드롭"
+    },
+    "acg": {
+      "default_bpm": 168,
+      "default_key": "D",
+      "default_meter": "4/4",
+      "default_mood": "playful_folk",
+      "prompt_en": "Upbeat anime J-rock opening song, bright electric guitars, lively piano arpeggios, energetic drums, expressive clear female vocal",
+      "prompt_zh": "元气二次元 ACG 动漫摇滚主题曲，明亮电吉他与灵动钢琴琶音，鼓点轻快紧凑，清亮富有表现力的女声演唱",
+      "prompt_ja": "疾走感のあるアニソン系J-ROCK、明るいエレキギターと華やかなピアノアルペジオ、タイトなドラム、透明感のある女性ボーカル"
+    },
+    "groove": {
+      "default_bpm": 114,
+      "default_key": "Am",
+      "default_meter": "4/4",
+      "default_mood": "playful_folk",
+      "prompt_en": "Modern urban pop groove, bouncy funk bassline, crisp snare pocket, warm electric keys, smooth rhythmic vocal flow",
+      "prompt_zh": "现代都市律动流行舞曲，弹性十足的 Funk 贝斯线与清脆军鼓律动，温暖电钢伴奏，节奏感鲜明的顺滑人声"
+    },
+    "lyrical": {
+      "default_bpm": 78,
+      "default_key": "Eb",
+      "default_meter": "4/4",
+      "default_mood": "poetic_ink",
+      "prompt_en": "Emotional cinematic ballad, warm acoustic piano, lush orchestral strings, gentle brushed drums, intimate expressive lead vocal",
+      "prompt_zh": "深情电影感抒情慢歌，温暖原声钢琴与细腻弦乐铺底，轻柔鼓刷律动，贴耳细腻的叙事感主唱"
+    },
+    "guofeng": {
+      "default_bpm": 92,
+      "default_key": "Dm",
+      "default_meter": "4/4",
+      "default_mood": "poetic_ink",
+      "prompt_en": "Poetic Chinese guofeng pop arrangement, expressive bamboo flute dizi, guzheng arpeggios, warm strings, gentle cinematic percussion, clear lyrical vocal",
+      "prompt_zh": "诗意国风流行编曲，竹笛与古筝清越泛音交织，温暖弦乐与克制的国风鼓点，清澈婉转的现代古风人声演唱",
+      "vocal_caution": "ACE-Music-V1-Flash 基础权重不擅长传统京昆重戏腔（tragic_opera 复杂戏曲装饰音），重戏腔建议改用纯器乐伴奏模式、现代流行古风唱法或挂载专用戏腔 LoRA。"
+    },
+    "cyber_guofeng": {
+      "default_bpm": 132,
+      "default_key": "Cm",
+      "default_meter": "4/4",
+      "default_mood": "cyber_guofeng",
+      "prompt_en": "Cyber guofeng electronic dance music, hard trap 808 bass fused with sharp pipa and suona leads, cinematic tension, powerful vocal hook",
+      "prompt_zh": "国潮电子赛博古风，重低音电子鼓贝斯融合凌厉琵琶与笛箫旋律，史诗张力拉满，副歌高燃人声"
+    },
+    "stage_talk_bgm": {
+      "default_bpm": 96,
+      "default_key": "C",
+      "default_meter": "4/4",
+      "default_mood": "court_grace",
+      "instrumental_only": true,
+      "prompt_en": "Clean modern tech keynote background instrumental, subtle warm marimba and muted synth pulse, steady light groove, unobtrusive under voiceover",
+      "prompt_zh": "清爽现代科技演播厅纯音乐背景配乐，柔和马林巴琴与温暖合成器脉冲，律动平稳克制，不抢口播人声频段"
+    }
+  }
+}
